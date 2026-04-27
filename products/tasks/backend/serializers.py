@@ -152,6 +152,21 @@ class TaskSerializer(serializers.ModelSerializer):
             "created_by",
             "latest_run",
         ]
+        extra_kwargs = {
+            "task_number": {
+                "help_text": "Per-team sequential task number, assigned on creation.",
+            },
+            "title_manually_set": {
+                "help_text": (
+                    "True when the title was provided by the caller; False when auto-generated from `description`."
+                ),
+            },
+            "github_integration": {
+                "help_text": (
+                    "GitHub integration the agent uses to clone and open pull requests against `repository`."
+                ),
+            },
+        }
 
     @extend_schema_field(serializers.DictField(allow_null=True, help_text="Latest run details for this task"))
     def get_latest_run(self, obj):
