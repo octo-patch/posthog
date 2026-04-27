@@ -1379,10 +1379,10 @@ class TaskRunSessionLogsQuerySerializer(serializers.Serializer):
     )
     limit = serializers.IntegerField(
         required=False,
-        default=1000,
+        default=100,
         min_value=1,
-        max_value=5000,
-        help_text="Maximum number of entries to return (default 1000, max 5000)",
+        max_value=1000,
+        help_text="Maximum number of entries to return (default 100, max 1000)",
     )
     offset = serializers.IntegerField(
         required=False,

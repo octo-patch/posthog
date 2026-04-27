@@ -130,8 +130,30 @@ TASK_RUN_ARTIFACT_UPLOAD_EXPIRATION_SECONDS = 60 * 60
 TASK_RUN_ARTIFACT_UPLOAD_FORM_OVERHEAD_BYTES = 64 * 1024
 
 
-class TasksPagination(LimitOffsetPagination):
+class _SchemaAwareLimitOffsetPagination(LimitOffsetPagination):
+    """LimitOffsetPagination subclass that surfaces `default_limit`/`max_limit` in the OpenAPI schema."""
+
+    def get_schema_operation_parameters(self, view):
+        parameters = super().get_schema_operation_parameters(view)
+        for parameter in parameters:
+            if parameter.get("name") == self.limit_query_param:
+                parameter["schema"]["default"] = self.default_limit
+                if self.max_limit is not None:
+                    parameter["schema"]["maximum"] = self.max_limit
+                parameter["schema"]["minimum"] = 1
+            elif parameter.get("name") == self.offset_query_param:
+                parameter["schema"]["default"] = 0
+                parameter["schema"]["minimum"] = 0
+        return parameters
+
+
+class TasksPagination(_SchemaAwareLimitOffsetPagination):
     default_limit = 50
+    max_limit = 100
+
+
+class SandboxPagination(_SchemaAwareLimitOffsetPagination):
+    default_limit = 100
     max_limit = 100
 
 
@@ -2311,7 +2333,7 @@ class SandboxEnvironmentViewSet(TeamAndOrgViewSetMixin, viewsets.ModelViewSet):
     ]
     permission_classes = [IsAuthenticated, APIScopePermission, TasksAccessPermission]
     scope_object = "task"
-    pagination_class = TasksPagination
+    pagination_class = SandboxPagination
     queryset = SandboxEnvironment.objects.all()
     http_method_names = ["get", "post", "patch", "delete", "head", "options"]
     filter_rewrite_rules = {"team_id": "team_id"}
