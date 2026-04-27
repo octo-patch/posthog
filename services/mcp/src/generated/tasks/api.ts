@@ -19,9 +19,24 @@ export const SandboxListParams = /* @__PURE__ */ zod.object({
         ),
 })
 
+export const sandboxListQueryLimitDefault = 100
+export const sandboxListQueryLimitMax = 100
+
+export const sandboxListQueryOffsetDefault = 0
+export const sandboxListQueryOffsetMin = 0
+
 export const SandboxListQueryParams = /* @__PURE__ */ zod.object({
-    limit: zod.number().optional().describe('Number of results to return per page.'),
-    offset: zod.number().optional().describe('The initial index from which to return the results.'),
+    limit: zod
+        .number()
+        .min(1)
+        .max(sandboxListQueryLimitMax)
+        .default(sandboxListQueryLimitDefault)
+        .describe('Number of results to return per page.'),
+    offset: zod
+        .number()
+        .min(sandboxListQueryOffsetMin)
+        .default(sandboxListQueryOffsetDefault)
+        .describe('The initial index from which to return the results.'),
 })
 
 /**
@@ -48,14 +63,29 @@ export const TasksListParams = /* @__PURE__ */ zod.object({
         ),
 })
 
+export const tasksListQueryLimitDefault = 50
+export const tasksListQueryLimitMax = 100
+
+export const tasksListQueryOffsetDefault = 0
+export const tasksListQueryOffsetMin = 0
+
 export const TasksListQueryParams = /* @__PURE__ */ zod.object({
     created_by: zod.number().optional().describe('Filter by creator user ID'),
     internal: zod
         .boolean()
         .optional()
         .describe('Filter by internal flag. Defaults to excluding internal tasks when not specified.'),
-    limit: zod.number().optional().describe('Number of results to return per page.'),
-    offset: zod.number().optional().describe('The initial index from which to return the results.'),
+    limit: zod
+        .number()
+        .min(1)
+        .max(tasksListQueryLimitMax)
+        .default(tasksListQueryLimitDefault)
+        .describe('Number of results to return per page.'),
+    offset: zod
+        .number()
+        .min(tasksListQueryOffsetMin)
+        .default(tasksListQueryOffsetDefault)
+        .describe('The initial index from which to return the results.'),
     organization: zod.string().min(1).optional().describe('Filter by repository organization'),
     origin_product: zod.string().min(1).optional().describe('Filter by origin product'),
     repository: zod.string().min(1).optional().describe('Filter by repository name (can include org/repo format)'),
@@ -262,9 +292,24 @@ export const TasksRunsListParams = /* @__PURE__ */ zod.object({
     task_id: zod.string(),
 })
 
+export const tasksRunsListQueryLimitDefault = 50
+export const tasksRunsListQueryLimitMax = 100
+
+export const tasksRunsListQueryOffsetDefault = 0
+export const tasksRunsListQueryOffsetMin = 0
+
 export const TasksRunsListQueryParams = /* @__PURE__ */ zod.object({
-    limit: zod.number().optional().describe('Number of results to return per page.'),
-    offset: zod.number().optional().describe('The initial index from which to return the results.'),
+    limit: zod
+        .number()
+        .min(1)
+        .max(tasksRunsListQueryLimitMax)
+        .default(tasksRunsListQueryLimitDefault)
+        .describe('Number of results to return per page.'),
+    offset: zod
+        .number()
+        .min(tasksRunsListQueryOffsetMin)
+        .default(tasksRunsListQueryOffsetDefault)
+        .describe('The initial index from which to return the results.'),
 })
 
 /**

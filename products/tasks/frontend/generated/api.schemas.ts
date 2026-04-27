@@ -1505,10 +1505,13 @@ export interface RepositoryReadinessResponseApi {
 export type SandboxListParams = {
     /**
      * Number of results to return per page.
+     * @minimum 1
+     * @maximum 100
      */
     limit?: number
     /**
      * The initial index from which to return the results.
+     * @minimum 0
      */
     offset?: number
 }
@@ -1516,10 +1519,13 @@ export type SandboxListParams = {
 export type TaskAutomationsListParams = {
     /**
      * Number of results to return per page.
+     * @minimum 1
+     * @maximum 100
      */
     limit?: number
     /**
      * The initial index from which to return the results.
+     * @minimum 0
      */
     offset?: number
 }
@@ -1535,10 +1541,13 @@ export type TasksListParams = {
     internal?: boolean
     /**
      * Number of results to return per page.
+     * @minimum 1
+     * @maximum 100
      */
     limit?: number
     /**
      * The initial index from which to return the results.
+     * @minimum 0
      */
     offset?: number
     /**
@@ -1593,10 +1602,13 @@ export const TasksListStatus = {
 export type TasksRunsListParams = {
     /**
      * Number of results to return per page.
+     * @minimum 1
+     * @maximum 100
      */
     limit?: number
     /**
      * The initial index from which to return the results.
+     * @minimum 0
      */
     offset?: number
 }

@@ -255,9 +255,9 @@ const tasksRunsRetrieve = (): ToolBase<typeof TasksRunsRetrieveSchema, Schemas.T
     },
 })
 
-const TasksRunsSessionLogsRetrieveSchema = TasksRunsSessionLogsRetrieveParams.omit({ project_id: true }).extend(
-    TasksRunsSessionLogsRetrieveQueryParams.shape
-)
+const TasksRunsSessionLogsRetrieveSchema = TasksRunsSessionLogsRetrieveParams.omit({ project_id: true })
+    .extend(TasksRunsSessionLogsRetrieveQueryParams.shape)
+    .extend({ limit: TasksRunsSessionLogsRetrieveQueryParams.shape['limit'].default(100).optional() })
 
 const tasksRunsSessionLogsRetrieve = (): ToolBase<typeof TasksRunsSessionLogsRetrieveSchema, unknown> => ({
     name: 'tasks-runs-session-logs-retrieve',
