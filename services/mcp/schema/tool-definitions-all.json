@@ -3966,7 +3966,7 @@
         }
     },
     "tasks-list": {
-        "description": "List agent tasks in the current project. Supports filtering by `origin_product`, `stage`, `organization`, `repository`, `created_by`, and `internal`. Returns id, title, description, status, repository, current run summary, and timestamps. Use task-get for full detail on a single task. Requires the calling token's organization to have Tasks access enabled.",
+        "description": "List agent tasks in the current project. Supports filtering by `origin_product`, `stage`, `organization`, `repository`, `created_by`, and `internal`. Returns lightweight task metadata only — call tasks-retrieve for the full task including its latest run, or tasks-runs-list for run history. Requires the calling token's organization to have Tasks access enabled.",
         "category": "Tasks",
         "feature": "tasks",
         "summary": "List tasks",
@@ -4041,7 +4041,7 @@
         }
     },
     "tasks-runs-list": {
-        "description": "List all runs for a specific task. Returns id, status, stage, environment, branch, error_message, created_at, and finished_at for each run.",
+        "description": "List all runs for a specific task. Returns lightweight run metadata only — call tasks-runs-retrieve for full run detail including state, output, and artifacts.",
         "category": "Tasks",
         "feature": "tasks",
         "summary": "List task runs",

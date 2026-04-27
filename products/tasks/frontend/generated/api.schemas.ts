@@ -177,23 +177,15 @@ export interface TaskAutomationApi {
     repository: string
     /** @nullable */
     github_integration?: number | null
-    /**
-     * Standard 5-field cron expression that drives the schedule (e.g. `0 9 * * 1-5`).
-     * @maxLength 100
-     */
+    /** @maxLength 100 */
     cron_expression: string
-    /**
-     * IANA timezone in which `cron_expression` is interpreted (e.g. `UTC`, `America/New_York`).
-     * @maxLength 128
-     */
+    /** @maxLength 128 */
     timezone?: string
     /**
-     * Optional identifier of the template this automation was created from.
      * @maxLength 255
      * @nullable
      */
     template_id?: string | null
-    /** When false, the schedule is paused and no runs are created on tick. */
     enabled?: boolean
     /** @nullable */
     readonly last_run_at: string | null
@@ -203,10 +195,7 @@ export interface TaskAutomationApi {
     readonly last_task_id: string | null
     /** @nullable */
     readonly last_task_run_id: string | null
-    /**
-     * Error message from the most recent failed scheduling attempt, if any.
-     * @nullable
-     */
+    /** @nullable */
     readonly last_error: string | null
     readonly created_at: string
     readonly updated_at: string
@@ -230,23 +219,15 @@ export interface PatchedTaskAutomationApi {
     repository?: string
     /** @nullable */
     github_integration?: number | null
-    /**
-     * Standard 5-field cron expression that drives the schedule (e.g. `0 9 * * 1-5`).
-     * @maxLength 100
-     */
+    /** @maxLength 100 */
     cron_expression?: string
-    /**
-     * IANA timezone in which `cron_expression` is interpreted (e.g. `UTC`, `America/New_York`).
-     * @maxLength 128
-     */
+    /** @maxLength 128 */
     timezone?: string
     /**
-     * Optional identifier of the template this automation was created from.
      * @maxLength 255
      * @nullable
      */
     template_id?: string | null
-    /** When false, the schedule is paused and no runs are created on tick. */
     enabled?: boolean
     /** @nullable */
     readonly last_run_at?: string | null
@@ -256,10 +237,7 @@ export interface PatchedTaskAutomationApi {
     readonly last_task_id?: string | null
     /** @nullable */
     readonly last_task_run_id?: string | null
-    /**
-     * Error message from the most recent failed scheduling attempt, if any.
-     * @nullable
-     */
+    /** @nullable */
     readonly last_error?: string | null
     readonly created_at?: string
     readonly updated_at?: string

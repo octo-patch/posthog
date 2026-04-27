@@ -108,21 +108,10 @@ export const TaskAutomationsCreateBody = /* @__PURE__ */ zod.object({
     prompt: zod.string(),
     repository: zod.string().max(taskAutomationsCreateBodyRepositoryMax),
     github_integration: zod.number().nullish(),
-    cron_expression: zod
-        .string()
-        .max(taskAutomationsCreateBodyCronExpressionMax)
-        .describe('Standard 5-field cron expression that drives the schedule (e.g. `0 9 * * 1-5`).'),
-    timezone: zod
-        .string()
-        .max(taskAutomationsCreateBodyTimezoneMax)
-        .optional()
-        .describe('IANA timezone in which `cron_expression` is interpreted (e.g. `UTC`, `America/New_York`).'),
-    template_id: zod
-        .string()
-        .max(taskAutomationsCreateBodyTemplateIdMax)
-        .nullish()
-        .describe('Optional identifier of the template this automation was created from.'),
-    enabled: zod.boolean().optional().describe('When false, the schedule is paused and no runs are created on tick.'),
+    cron_expression: zod.string().max(taskAutomationsCreateBodyCronExpressionMax),
+    timezone: zod.string().max(taskAutomationsCreateBodyTimezoneMax).optional(),
+    template_id: zod.string().max(taskAutomationsCreateBodyTemplateIdMax).nullish(),
+    enabled: zod.boolean().optional(),
 })
 
 export const taskAutomationsUpdateBodyNameMax = 255
@@ -140,21 +129,10 @@ export const TaskAutomationsUpdateBody = /* @__PURE__ */ zod.object({
     prompt: zod.string(),
     repository: zod.string().max(taskAutomationsUpdateBodyRepositoryMax),
     github_integration: zod.number().nullish(),
-    cron_expression: zod
-        .string()
-        .max(taskAutomationsUpdateBodyCronExpressionMax)
-        .describe('Standard 5-field cron expression that drives the schedule (e.g. `0 9 * * 1-5`).'),
-    timezone: zod
-        .string()
-        .max(taskAutomationsUpdateBodyTimezoneMax)
-        .optional()
-        .describe('IANA timezone in which `cron_expression` is interpreted (e.g. `UTC`, `America/New_York`).'),
-    template_id: zod
-        .string()
-        .max(taskAutomationsUpdateBodyTemplateIdMax)
-        .nullish()
-        .describe('Optional identifier of the template this automation was created from.'),
-    enabled: zod.boolean().optional().describe('When false, the schedule is paused and no runs are created on tick.'),
+    cron_expression: zod.string().max(taskAutomationsUpdateBodyCronExpressionMax),
+    timezone: zod.string().max(taskAutomationsUpdateBodyTimezoneMax).optional(),
+    template_id: zod.string().max(taskAutomationsUpdateBodyTemplateIdMax).nullish(),
+    enabled: zod.boolean().optional(),
 })
 
 export const taskAutomationsPartialUpdateBodyNameMax = 255
@@ -172,22 +150,10 @@ export const TaskAutomationsPartialUpdateBody = /* @__PURE__ */ zod.object({
     prompt: zod.string().optional(),
     repository: zod.string().max(taskAutomationsPartialUpdateBodyRepositoryMax).optional(),
     github_integration: zod.number().nullish(),
-    cron_expression: zod
-        .string()
-        .max(taskAutomationsPartialUpdateBodyCronExpressionMax)
-        .optional()
-        .describe('Standard 5-field cron expression that drives the schedule (e.g. `0 9 * * 1-5`).'),
-    timezone: zod
-        .string()
-        .max(taskAutomationsPartialUpdateBodyTimezoneMax)
-        .optional()
-        .describe('IANA timezone in which `cron_expression` is interpreted (e.g. `UTC`, `America/New_York`).'),
-    template_id: zod
-        .string()
-        .max(taskAutomationsPartialUpdateBodyTemplateIdMax)
-        .nullish()
-        .describe('Optional identifier of the template this automation was created from.'),
-    enabled: zod.boolean().optional().describe('When false, the schedule is paused and no runs are created on tick.'),
+    cron_expression: zod.string().max(taskAutomationsPartialUpdateBodyCronExpressionMax).optional(),
+    timezone: zod.string().max(taskAutomationsPartialUpdateBodyTimezoneMax).optional(),
+    template_id: zod.string().max(taskAutomationsPartialUpdateBodyTemplateIdMax).nullish(),
+    enabled: zod.boolean().optional(),
 })
 
 /**
