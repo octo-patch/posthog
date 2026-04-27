@@ -22,7 +22,7 @@
             "type": "string"
         },
         "limit": {
-            "default": 1000,
+            "default": 100,
             "description": "Maximum number of entries to return (default 1000, max 5000)",
             "maximum": 5000,
             "minimum": 1,
