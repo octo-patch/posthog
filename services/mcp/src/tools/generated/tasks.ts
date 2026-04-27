@@ -17,7 +17,7 @@ import {
     TasksRunsSessionLogsRetrieveParams,
     TasksRunsSessionLogsRetrieveQueryParams,
 } from '@/generated/tasks/api'
-import { withPostHogUrl, type WithPostHogUrl } from '@/tools/tool-utils'
+import { withPostHogUrl, pickResponseFields, type WithPostHogUrl } from '@/tools/tool-utils'
 import type { Context, ToolBase, ZodObjectAny } from '@/tools/types'
 
 const TasksListSchema = TasksListQueryParams
@@ -43,12 +43,28 @@ const tasksList = (): ToolBase<typeof TasksListSchema, WithPostHogUrl<Schemas.Pa
                 status: params.status,
             },
         })
+        const filtered = {
+            ...result,
+            results: (result.results ?? []).map((item: any) =>
+                pickResponseFields(item, [
+                    'id',
+                    'task_number',
+                    'title',
+                    'description',
+                    'origin_product',
+                    'repository',
+                    'internal',
+                    'created_at',
+                    'updated_at',
+                ])
+            ),
+        } as typeof result
         return await withPostHogUrl(
             context,
             {
-                ...result,
+                ...filtered,
                 results: await Promise.all(
-                    (result.results ?? []).map((item) => withPostHogUrl(context, item, `/tasks/${item.id}`))
+                    (filtered.results ?? []).map((item) => withPostHogUrl(context, item, `/tasks/${item.id}`))
                 ),
             },
             '/tasks'
@@ -203,7 +219,24 @@ const tasksRunsList = (): ToolBase<typeof TasksRunsListSchema, WithPostHogUrl<Sc
                 offset: params.offset,
             },
         })
-        return await withPostHogUrl(context, result, '/tasks')
+        const filtered = {
+            ...result,
+            results: (result.results ?? []).map((item: any) =>
+                pickResponseFields(item, [
+                    'id',
+                    'task',
+                    'stage',
+                    'branch',
+                    'status',
+                    'environment',
+                    'error_message',
+                    'created_at',
+                    'updated_at',
+                    'completed_at',
+                ])
+            ),
+        } as typeof result
+        return await withPostHogUrl(context, filtered, '/tasks')
     },
 })
 

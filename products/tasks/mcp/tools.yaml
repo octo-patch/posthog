@@ -23,9 +23,20 @@ tools:
         title: List tasks
         description: >
             List agent tasks in the current project. Supports filtering by `origin_product`, `stage`, `organization`,
-            `repository`, `created_by`, and `internal`. Returns id, title, description, status, repository, current run
-            summary, and timestamps. Use task-get for full detail on a single task. Requires the calling token's
-            organization to have Tasks access enabled.
+            `repository`, `created_by`, and `internal`. Returns lightweight task metadata only — call tasks-retrieve
+            for the full task including its latest run, or tasks-runs-list for run history. Requires the calling
+            token's organization to have Tasks access enabled.
+        response:
+            include:
+                - id
+                - task_number
+                - title
+                - description
+                - origin_product
+                - repository
+                - internal
+                - created_at
+                - updated_at
     tasks-retrieve:
         operation: tasks_retrieve
         enabled: true
@@ -107,8 +118,20 @@ tools:
         list: true
         title: List task runs
         description: >
-            List all runs for a specific task. Returns id, status, stage, environment, branch, error_message,
-            created_at, and finished_at for each run.
+            List all runs for a specific task. Returns lightweight run metadata only — call tasks-runs-retrieve
+            for full run detail including state, output, and artifacts.
+        response:
+            include:
+                - id
+                - task
+                - stage
+                - branch
+                - status
+                - environment
+                - error_message
+                - created_at
+                - updated_at
+                - completed_at
     tasks-runs-retrieve:
         operation: tasks_runs_retrieve
         enabled: true
